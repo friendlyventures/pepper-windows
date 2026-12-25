@@ -1,20 +1,20 @@
-# Codename for Windows
+# Pepper for Windows
 
-[Get the latest Windows x64 release](https://github.com/friendlyventures/codename-windows/releases/latest)
+This repository hosts the **Windows x64 beta** and its update metadata. The first installer will appear here once verification is complete.
 
-Download the **Codename-Setup** executable from the release assets. Run it as your Windows user. Paste the link from your node or an invitation and follow the passkey prompt. If you already have an account, choose the passkey you saved when you joined. **Try a local demo** lets you explore without an account.
+## Get started
+
+Run the Pepper installer as your Windows user. Scan the QR code with your signed-in phone or select **Use a passkey or invitation**. You can also choose **Try a local demo** to explore without an account.
 
 ## Everyday use
 
-- Resize the window to move between a full chat list, an avatar rail, and a single conversation. Press Escape to go back.
-- Use Ctrl+F to search, Ctrl+N to start a chat, and Ctrl+, to open Profile.
+- Resize the window to switch between a full chat list, an avatar rail, and a single conversation. Press Escape to go back.
+- Use Ctrl+K to switch chats, Ctrl+F to search, Ctrl+N to start a chat, and Ctrl+, to open Settings.
 - Close the window to keep receiving messages. Right-click the tray icon and choose **Quit** to disconnect.
-- Change alert previews in Profile. Alerts are created locally. To receive them, allow Codename notifications in Windows Settings.
+- Change alert previews in Settings. To receive alerts, allow Pepper notifications in Windows Settings.
 
 ## Updates
 
-Codename checks automatically, downloads in the background, and installs updates when you quit. To check manually, select **Check for updates** from Profile or the tray menu. Keep the installed app and its shortcuts in place.
+Pepper checks for updates, downloads them in the background, and installs them when you quit. To check manually, select **Check for updates** from Settings or the tray menu.
 
-The installer currently has no Authenticode publisher certificate. Windows may show an unknown publisher warning. You can compare the SHA-256 hash with the release’s **SHA256SUMS** asset using `Get-FileHash` in PowerShell. The built-in updater checks a separate Ed25519 signature and validates the installer before running it.
-
-This repository hosts downloads and update metadata.
+The beta installer has no Authenticode publisher certificate. Windows may show an unknown publisher warning. Compare the SHA-256 hash with the release’s **SHA256SUMS** asset using `Get-FileHash` in PowerShell. The built-in updater checks a separate Ed25519 signature and verifies the installer before running it.
