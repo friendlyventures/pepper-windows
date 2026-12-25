@@ -1,6 +1,6 @@
 # Pepper for Windows
 
-This repository hosts the **Windows x64 beta** and its update metadata. The first installer will appear here once verification is complete.
+This repository hosts the **Windows x64 beta** and its update metadata. [Download the latest release](https://github.com/friendlyventures/pepper-windows/releases/latest) and choose the **Pepper-Setup** executable.
 
 ## Get started
 
