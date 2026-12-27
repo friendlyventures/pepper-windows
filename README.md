@@ -6,10 +6,11 @@ This repository distributes the Windows x64 beta installer and update metadata. 
 
 ## Install
 
-Download the [latest release](https://github.com/friendlyventures/pepper-windows/releases/latest) and its `SHA256SUMS` file. Compare the downloaded installer's SHA-256 digest with the entry in that file before running it. In PowerShell, replace the filename with the one you downloaded:
+Download the [latest release](https://github.com/friendlyventures/pepper-windows/releases/latest) and its `SHA256SUMS` file. Compare the downloaded installer's SHA-256 digest with the entry in that file before running it. In PowerShell, enter the path to the installer you downloaded:
 
 ```powershell
-Get-FileHash .\Pepper-Setup-1.0.16-x64.exe -Algorithm SHA256
+$installer = Read-Host 'Path to Pepper installer'
+Get-FileHash -LiteralPath $installer -Algorithm SHA256
 ```
 
 The current Windows beta installer is unsigned, as the [public download page](https://peppermessenger.com/download) says. On first install, Windows may show **Unknown publisher**. Pepper's in-app updater separately verifies an Ed25519-signed manifest and the installer digest before installation; that check does not give the first installer an Authenticode publisher signature.
