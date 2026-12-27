@@ -1,20 +1,43 @@
 # Pepper for Windows
 
-This repository hosts the **Windows x64 beta** and its update metadata. [Download the latest release](https://github.com/friendlyventures/pepper-windows/releases/latest) and choose the **Pepper-Setup** executable.
+Pepper is a messenger where each person has an account on a node they choose. The Windows app connects to your node, keeps a local copy of your conversations and can stay in the tray to receive new messages. A node operator can read messages and media stored on that node; Pepper does not provide device-to-device end-to-end encryption.
 
-## Get started
+This repository distributes the Windows x64 beta installer and update metadata. The [app source](https://github.com/friendlyventures/pepper-source/tree/main/apps/desktop/windows), build instructions and tests live in [Pepper source](https://github.com/friendlyventures/pepper-source). Run your own node with [Pepper Node](https://github.com/friendlyventures/pepper-node), or use a node operated by someone you trust.
 
-Run the Pepper installer as your Windows user. Scan the QR code with your signed-in phone or select **Use a passkey or invitation**. You can also choose **Try a local demo** to explore without an account.
+## Install
 
-## Everyday use
+Download the [latest release](https://github.com/friendlyventures/pepper-windows/releases/latest) and its `SHA256SUMS` file. Compare the downloaded installer's SHA-256 digest with the entry in that file before running it. In PowerShell, enter the path to the installer you downloaded:
 
-- Resize the window to switch between a full chat list, an avatar rail, and a single conversation. Press Escape to go back.
-- Use Ctrl+K to switch chats, Ctrl+F to search, Ctrl+N to start a chat, and Ctrl+, to open Settings.
-- Close the window to keep receiving messages. Right-click the tray icon and choose **Quit** to disconnect.
-- Change alert previews in Settings. To receive alerts, allow Pepper notifications in Windows Settings.
+```powershell
+$installer = Read-Host 'Path to Pepper installer'
+Get-FileHash -LiteralPath $installer -Algorithm SHA256
+```
 
-## Updates
+The current Windows beta installer is unsigned, as the [public download page](https://peppermessenger.com/download) says. On first install, Windows may show **Unknown publisher**. Pepper's in-app updater separately verifies an Ed25519-signed manifest and the installer digest before installation; that check does not give the first installer an Authenticode publisher signature.
 
-Pepper checks for updates, downloads them in the background, and installs them when you quit. To check manually, select **Check for updates** from Settings or the tray menu.
+Run the installer as your Windows user. Scan its pairing QR with a signed-in Pepper phone and compare the six-digit code on both devices. You can also select **Use a passkey or invitation**, or **Try a local demo** without an account. Keep your node invitation and passkey private.
 
-The beta installer has no Authenticode publisher certificate. Windows may show an unknown publisher warning. Compare the SHA-256 hash with the release’s **SHA256SUMS** asset using `Get-FileHash` in PowerShell. The built-in updater checks a separate Ed25519 signature and verifies the installer before running it.
+## Use the app
+
+- Press **Ctrl+K** to switch chats, **Ctrl+F** to search, **Ctrl+N** for a new chat and **Ctrl+,** for Settings.
+- Closing the window leaves Pepper connected in the tray. Choose **Quit** from the tray menu to disconnect.
+- Allow Pepper notifications in Windows Settings if you want alerts. Choose how much preview text to show in Pepper Settings.
+- Use **Check for updates** in Settings or the tray menu. A verified update downloads in the background and installs when you quit.
+
+## Build and contribute
+
+Use a Windows x64 Visual Studio developer prompt with the Windows 11 SDK, stable Rust for MSVC and Node.js 24. From the `apps/desktop/windows` directory of a [Pepper source checkout](https://github.com/friendlyventures/pepper-source):
+
+```cmd
+npm ci
+cargo build --release --locked --manifest-path transport/Cargo.toml
+call passkeys\build.cmd
+npm run build
+npm run typecheck
+npm test
+npm start
+```
+
+`npm run package` builds a per-user NSIS installer. See the [Windows development guide](https://github.com/friendlyventures/pepper-source/blob/main/apps/desktop/windows/README.md) for the native dependencies, smoke tests and release process. Installer release metadata belongs in this repository; app code changes belong in Pepper source.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for review and test guidance. Report vulnerabilities privately through [SECURITY.md](SECURITY.md). This repository is licensed under [Apache 2.0](LICENSE).

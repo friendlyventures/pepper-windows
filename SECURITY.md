@@ -1,6 +1,6 @@
 # Security policy
 
-This repository distributes the Pepper Windows installer. The app source and release workflows are maintained in [friendlyventures/pepper](https://github.com/friendlyventures/pepper).
+This repository distributes the Pepper Windows installer. The app source and release workflows are maintained in [Pepper source](https://github.com/friendlyventures/pepper-source).
 
 Please report suspected vulnerabilities privately through [GitHub Security Advisories](https://github.com/friendlyventures/pepper-windows/security/advisories/new), or email support@friendlyventures.org with the subject "Pepper Windows security report". Include the affected app version, a minimal reproduction, and the impact. Do not include passkeys, invitations, or private conversations.
 
