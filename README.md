@@ -12,7 +12,7 @@ Download the [latest release](https://github.com/friendlyventures/pepper-windows
 Get-FileHash .\Pepper-Setup-1.0.16-x64.exe -Algorithm SHA256
 ```
 
-Some beta installers have no Authenticode publisher certificate, so Windows may show an unknown publisher warning. The app's update mechanism separately verifies an Ed25519-signed manifest and the installer digest before installation.
+The current Windows beta installer is unsigned, as the [public download page](https://peppermessenger.com/download) says. On first install, Windows may show **Unknown publisher**. Pepper's in-app updater separately verifies an Ed25519-signed manifest and the installer digest before installation; that check does not give the first installer an Authenticode publisher signature.
 
 Run the installer as your Windows user. Scan its pairing QR with a signed-in Pepper phone and compare the six-digit code on both devices. You can also select **Use a passkey or invitation**, or **Try a local demo** without an account. Keep your node invitation and passkey private.
 
