@@ -2,7 +2,7 @@
 
 Pepper is a messenger where each person has an account on a node they choose. The Windows app connects to your node, keeps a local copy of your conversations and can stay in the tray to receive new messages. A node operator can read messages and media stored on that node; Pepper does not provide device-to-device end-to-end encryption.
 
-This repository distributes the Windows x64 beta installer and update metadata. The [app source](https://github.com/friendlyventures/pepper-source/tree/main/apps/desktop/windows), build instructions and tests live in [Pepper source](https://github.com/friendlyventures/pepper-source). Run your own node with [Pepper Node](https://github.com/friendlyventures/pepper-node), or use a node operated by someone you trust.
+This repository distributes the Windows x64 beta installer and update metadata. The [app source](https://github.com/friendlyventures/pepper/tree/main/apps/desktop/windows), build instructions and tests live in [Pepper source](https://github.com/friendlyventures/pepper). Run your own node with [Pepper Node](https://github.com/friendlyventures/pepper-node), or use a node operated by someone you trust.
 
 ## Install
 
@@ -26,7 +26,7 @@ Run the installer as your Windows user. Scan its pairing QR with a signed-in Pep
 
 ## Build and contribute
 
-Use a Windows x64 Visual Studio developer prompt with the Windows 11 SDK, stable Rust for MSVC and Node.js 24. From the `apps/desktop/windows` directory of a [Pepper source checkout](https://github.com/friendlyventures/pepper-source):
+Use a Windows x64 Visual Studio developer prompt with the Windows 11 SDK, stable Rust for MSVC and Node.js 24. From the `apps/desktop/windows` directory of a [Pepper source checkout](https://github.com/friendlyventures/pepper):
 
 ```cmd
 npm ci
@@ -38,6 +38,6 @@ npm test
 npm start
 ```
 
-`npm run package` builds a per-user NSIS installer. See the [Windows development guide](https://github.com/friendlyventures/pepper-source/blob/main/apps/desktop/windows/README.md) for the native dependencies, smoke tests and release process. Installer release metadata belongs in this repository; app code changes belong in Pepper source.
+`npm run package` builds a per-user NSIS installer. See the [Windows development guide](https://github.com/friendlyventures/pepper/blob/main/apps/desktop/windows/README.md) for the native dependencies, smoke tests and release process. Installer release metadata belongs in this repository; app code changes belong in Pepper source.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for review and test guidance. Report vulnerabilities privately through [SECURITY.md](SECURITY.md). This repository is licensed under [Apache 2.0](LICENSE).
